@@ -1,0 +1,209 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+}
+
+body{
+    min-height: 100vh;
+    background: linear-gradient(135deg, #6a11cb, #2575fc);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    transition: 0.4;
+}
+
+body.dark{
+    background: linear-gradient(135deg, #111, #333);
+}
+
+.container{
+    width: 100%;
+    max-width: 1200px;
+}
+
+.generator-box{
+    background: rgb(255, 255, 255, 0.15);
+    backdrop-filter: blur(15px);
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    color: #fff;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+}
+
+.generator-box h1{
+    margin-bottom: 20px;
+}
+
+input{
+    width: 100%;
+    padding: 14px;
+    margin: 10px 0;
+    border: none;
+    outline: none;
+    border-radius: 10px;
+    font-size: 16px;
+}
+
+.btn-group{
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+button{
+    flex: 1;
+    padding: 14px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+#generateBtn{
+    background: #00c853;
+    color: #fff;
+}
+
+#generateBtn:hover{
+    background: #00e676;
+}
+
+#clearBtn{
+    background: #ff1744;
+    color: #fff;
+}
+
+#clearBtn:hover{
+    background: #ff4569;
+}
+
+#themeBtn{
+    width: 100%;
+    margin-bottom: 10px;
+    background: #222;
+    color: #fff;
+}
+
+.loader{
+    width: 50px;
+    height: 50px;
+    border: 5px solid #fff;
+    border-top: 5px solid transparent;
+    border-radius: 50%;
+    margin: 20px auto;
+    display: none;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin{
+    100%{
+        transform: rotate(360deg);
+    }
+}
+
+.gallery{
+    margin-top: 30px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.card{
+    display: flex;
+    flex-direction: column;
+    background: #1a1a1a;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    animation: fade 0.8s ease;
+    transition: 0.3s;
+}
+
+.card:hover{
+    transform: translateY(-10px);
+}
+
+.card img{
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    display: block;
+}
+
+.card a{
+    display: block;
+    text-align: center;
+    padding: 12px;
+    background: #2575fc;
+    color: #fff;
+    text-decoration: none;
+}
+
+.card a:hover{
+    background: #174fc9;
+}
+
+
+/* Download Button Styles */
+.download-btn {
+  width: 100%;
+  padding: 14px;
+  margin: 0; /* Remove the margin you had before */
+  background-color: #222222; /* Sleek dark color */
+  color: #ffffff;
+  border: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.1); /* Subtle separation line */
+  font-size: 1rem;
+  font-weight: 600;
+  font-family: inherit;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.download-btn:hover {
+  background-color: #00b894; /* Matches your green "Generate Image" button */
+  color: #ffffff;
+}
+
+/* Style for when the button says "Downloading..." */
+.download-btn:disabled {
+  background-color: #555555;
+  color: #aaaaaa;
+  cursor: not-allowed;
+}
+
+/* Dark mode adjustment (if you want the button to change in dark mode) */
+body.dark .download-btn {
+  background-color: #a29bfe;
+  color: #1a1a1a;
+}
+
+body.dark .download-btn:hover {
+  background-color: #8176f5;
+  color: white;
+}
+
+
+@keyframes fade{
+    from{
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to{
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@media(max-width:600px){
+    .btn-group{
+        flex-direction: column;
+    }
+}

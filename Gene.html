@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Image Generator</title>
+    <link rel="stylesheet" href="GeneStyle.css">
+</head>
+<body>
+    
+<div class="container">
+<div class="generator-box">
+<h1>AI Image Generator</h1>
+
+<div class="toggle-box">
+<button id="themeBtn">Dark Mode</button>
+</div>
+
+<input type="text" id="prompt" placeholder="Enter Prompt (Nature, Cat, City...)">
+
+<input type="number" id="count" placeholder="Enter number of images (1-8)" min="1" max="8">
+
+<div class="btn-group">
+<button id="generateBtn">Generate Image</button>
+<button id="clearBtn">Clear</button>
+</div>
+
+<div class="loader" id="loader"></div>
+
+</div>
+
+<div class="gallery" id="gallery"></div>
+</div>
+
+<script src="Gene.js"></script>
+
+</body>
+</html>
